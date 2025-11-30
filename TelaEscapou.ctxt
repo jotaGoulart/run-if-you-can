@@ -1,0 +1,12 @@
+#BlueJ class context
+comment0.target=TelaEscapou
+comment0.text=\r\n\ Classe\ que\ representa\ a\ tela\ de\ vit\u00F3ria\ do\ jogo.\r\n\ \r\n\ Esta\ classe\ \u00E9\ exibida\ quando\ o\ jogador\ consegue\ escapar\ da\ casa\ assombrada\r\n\ com\ sucesso.\ Mostra\ uma\ tela\ de\ congratula\u00E7\u00F5es\ e\ reproduz\ uma\ m\u00FAsica\ de\r\n\ celebra\u00E7\u00E3o.\ O\ jogador\ pode\ retornar\ ao\ menu\ principal\ atrav\u00E9s\ do\ bot\u00E3o.\r\n\ \r\n\ @author\ FOX\u00B3\ \r\n\ -\ Juliano\ Vieira\ Goulart\r\n\ -\ Luiz\ Paulo\ Selvati\ Fonseca\ Felizali\r\n\ -\ Karol\ Guimar\u00E3es\ Souza\ de\ Miranda\r\n\ @version\ 1.0.0\ \r\n\ @since\ 12.11.2025\r\n
+comment1.params=
+comment1.target=TelaEscapou()
+comment1.text=\r\n\ Construtor\ da\ classe\ TelaEscapou.\r\n\ \r\n\ Cria\ o\ mundo\ de\ vit\u00F3ria\ com\ dimens\u00F5es\ 1080x700\ pixels,\ inicia\ a\r\n\ reprodu\u00E7\u00E3o\ da\ m\u00FAsica\ de\ celebra\u00E7\u00E3o\ e\ prepara\ a\ interface\ visual\r\n\ com\ a\ tela\ de\ sucesso\ e\ bot\u00E3o\ de\ retorno.\r\n
+comment2.params=
+comment2.target=void\ preparar()
+comment2.text=\r\n\ Prepara\ a\ interface\ visual\ da\ tela\ de\ vit\u00F3ria.\r\n\ \r\n\ Carrega\ e\ exibe\ a\ imagem\ de\ fundo\ da\ tela\ de\ sucesso\ e\ adiciona\r\n\ o\ bot\u00E3o\ que\ permite\ ao\ jogador\ retornar\ ao\ menu\ principal.\r\n
+comment3.params=
+comment3.target=void\ act()
+numComments=4

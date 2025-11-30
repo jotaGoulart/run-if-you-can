@@ -1,0 +1,10 @@
+#BlueJ class context
+comment0.target=Moedas
+comment0.text=\r\n\ Classe\ que\ representa\ um\ conjunto\ de\ moedas\ colet\u00E1veis\ no\ jogo.\r\n\ \r\n\ As\ moedas\ s\u00E3o\ itens\ que\ o\ jogador\ pode\ coletar\ para\ aumentar\ seu\r\n\ score\ durante\ a\ partida.\ Quando\ o\ jogador\ interage\ com\ as\ moedas,\ \r\n\ elas\ s\u00E3o\ adicionadas\ ao\ contador\ global\ e\ removidas\ do\ mundo.\ \r\n\ Utiliza\ uma\ imagem\ m\u00EDnima\ para\ detec\u00E7\u00E3o\ de\ colis\u00E3o\ enquanto\ mant\u00E9m\ \r\n\ a\ est\u00E9tica\ do\ cen\u00E1rio\ limpa.\r\n\ \r\n\ @author\ FOX\u00B3\ \r\n\ -\ Juliano\ Vieira\ Goulart\r\n\ -\ Luiz\ Paulo\ Selvati\ Fonseca\ Felizali\r\n\ -\ Karol\ Guimar\u00E3es\ Souza\ de\ Miranda\r\n\ @version\ 1.0.0\ \r\n\ @since\ 12.11.2025\r\n
+comment1.params=moedas
+comment1.target=Moedas(int)
+comment1.text=\r\n\ Construtor\ da\ classe\ Moedas.\r\n\ \r\n\ Inicializa\ o\ objeto\ com\ uma\ quantidade\ espec\u00EDfica\ de\ moedas\r\n\ e\ configura\ uma\ \u00E1rea\ de\ colis\u00E3o\ m\u00EDnima\ para\ detec\u00E7\u00E3o\ pelo\ \r\n\ jogador,\ mantendo\ a\ interface\ visual\ limpa.\ Com\ uma\ hitbox\r\n\ de\ 40x50.\r\n\ \r\n\ @param\ moedas\ Quantidade\ de\ moedas\ que\ este\ objeto\ cont\u00E9m\ \r\n
+comment2.params=
+comment2.target=void\ investigarMoedas()
+comment2.text=\r\n\ Processa\ a\ coleta\ das\ moedas\ pelo\ jogador.\r\n\ \r\n\ Exibe\ mensagem\ informativa\ formatada\ com\ quebras\ de\ linha,\ \r\n\ reproduz\ efeito\ sonoro\ caracter\u00EDstico\ de\ coleta,\ adiciona\ \ \r\n\ as\ moedas\ ao\ contador\ global\ do\ jogo\ e\ remove\ este\ objeto\r\n\ do\ mundo.\ A\ intera\u00E7\u00E3o\ \u00E9\ pausada\ at\u00E9\ a\ confirma\u00E7\u00E3o\ do\ jogador.\ \r\n
+numComments=3

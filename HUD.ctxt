@@ -1,0 +1,13 @@
+#BlueJ class context
+comment0.target=HUD
+comment0.text=\r\n\ Classe\ que\ representa\ o\ HUD\ (Head-Up\ Display)\ do\ jogo.\r\n\ \r\n\ Exibe\ informa\u00E7\u00F5es\ vitais\ para\ o\ jogador\ durante\ a\ partida\ de\ forma\r\n\ visualmente\ atrativa,\ incluindo\ contadores\ de\ vidas\ e\ moedas,\ al\u00E9m\r\n\ do\ status\ da\ chave.\ Atualiza-se\ continuamente\ para\ refletir\ o\ estado\r\n\ atual\ do\ jogo\ com\ efeitos\ visuais\ elaborados.\r\n\ \r\n\ O\ HUD\ utiliza\ coordenadas\ fixas\ para\ posicionamento\ preciso\ dos\r\n\ elementos\ visuais,\ otimizando\ desempenho\ e\ mantendo\ consist\u00EAncia\r\n\ visual.\r\n\ \r\n\ @author\ FOX\u00B3\ \r\n\ -\ Juliano\ Vieira\ Goulart\r\n\ -\ Luiz\ Paulo\ Selvati\ Fonseca\ Felizali\r\n\ -\ Karol\ Guimar\u00E3es\ Souza\ de\ Miranda\r\n\ @version\ 1.0.0\ \r\n\ @since\ 12.11.2025\r\n
+comment1.params=
+comment1.target=HUD()
+comment1.text=\r\n\ Construtor\ da\ classe\ HUD.\r\n\ \r\n\ Inicializa\ o\ display\ criando\ a\ imagem\ inicial\ com\ base\ no\ estado\r\n\ atual\ do\ jogo,\ preparando\ todos\ os\ elementos\ visuais\ para\ exibi\u00E7\u00E3o.\r\n
+comment2.params=
+comment2.target=void\ act()
+comment2.text=\r\n\ M\u00E9todo\ act()\ executado\ continuamente\ pelo\ Greenfoot.\r\n\ \r\n\ Garante\ que\ o\ HUD\ sempre\ reflita\ o\ estado\ mais\ recente\ do\ jogo,\r\n\ atualizando-se\ a\ cada\ frame\ para\ mostrar\ mudan\u00E7as\ em\ tempo\ real.\r\n
+comment3.params=
+comment3.target=void\ atualizar()
+comment3.text=\r\n\ Atualiza\ toda\ a\ interface\ do\ HUD.\r\n\ \r\n\ Redesenha\ completamente\ a\ interface\ com\ base\ nos\ valores\ atuais\r\n\ do\ jogo,\ aplicando\ efeitos\ visuais\ sofisticados\ como\ sombras,\r\n\ gradientes\ e\ realces\ para\ melhor\ legibilidade\ e\ apelo\ visual.\r\n\ As\ coordenadas\ s\u00E3o\ otimizadas\ para\ posicionamento\ preciso\ dos\r\n\ elementos\ de\ UI.\r\n
+numComments=4
