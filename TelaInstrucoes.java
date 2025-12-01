@@ -33,6 +33,22 @@ public class TelaInstrucoes extends World {
     }
     
     /**
+     * Construtor da classe TelaInstrucoes.
+     * 
+     * Cria o mundo de instruções com dimensões recebidas por parâmetro, carrega
+     * a imagem de fundo com as instruções do jogo e inicia a reprodução
+     * da música ambiente da tela de instruções.
+     */
+    public TelaInstrucoes(int altura, int largura, int pixel) {    
+        super(1080, 700, 1); 
+        GreenfootImage backInstrucoes = new GreenfootImage("instrucoes_fase1.png");
+        backInstrucoes.scale(getWidth(), getHeight());
+        setBackground(backInstrucoes);
+        ControladorAudio.tocarMusica("audio_instrucoes.wav");
+        ControladorAudio.setVolume(70);
+    }
+    
+    /**
      * Método act() executado continuamente enquanto as instruções são exibidas.
      * 
      * Monitora a entrada do jogador para iniciar o jogo quando estiver pronto.
@@ -47,7 +63,7 @@ public class TelaInstrucoes extends World {
      * Quando a tecla Enter é pressionada, transiciona da tela de instruções
      * para o mundo principal do jogo (Casa), onde a partida começa.
      */
-    private void inicializarJogo() {
+    protected void inicializarJogo() {
         if(Greenfoot.isKeyDown("enter")){
             Greenfoot.setWorld(new Casa());
         }

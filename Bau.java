@@ -56,16 +56,16 @@ public class Bau extends Actor {
      * 3. Valida a resposta (senha correta: "lobisomem")
      * 4. Se correto, permite coletar a chave; se errado, exibe mensagem de erro
      */
-    public void investigarBau() {
+    public void investigarBau(Mensagem mensagem) {
         if (!cofreTemChave) {
-            Greenfoot.ask("Você já coletou! Procure pela saída se não quiser virar comida de porcos!");
+            mensagem.mostrar("Você já coletou! Procure pela saída se não quiser virar comida de porcos!");
             return;
         }
         String senha = Greenfoot.ask("Você encontrou um baú velho e empoeirado, mas precisa de uma senha para abrí-lo.\n\nDigite a senha:");
         if (senha != null && senha.equalsIgnoreCase("lobisomem")) {
             abrirBau();
         } else {
-            Greenfoot.ask("Você errou! Pressione 'enter' para fechar.\n\n Tente novamente e preste muita atenção nas pistas!");
+            mensagem.mostrar("Você errou! Pressione 'enter' para fechar.\n\n Tente novamente e preste muita atenção nas pistas!");
         }
     }
     
@@ -79,7 +79,7 @@ public class Bau extends Actor {
     private void abrirBau() {
         String resposta = Greenfoot.ask("O baú foi aberto! Você encontrou uma chave.\n\nDeseja pegar? (s/n)");
         if (resposta != null && resposta.equalsIgnoreCase("s")) {
-            StatusDoJogo.chaveColetada(true);
+            PlayerStats.getInstancia().chaveColetada(true);
             cofreTemChave = false;
         }
     }

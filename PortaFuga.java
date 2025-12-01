@@ -48,11 +48,11 @@ public class PortaFuga extends Actor {
      * Executa a lógica principal de interação com a porta, decidindo
      * entre abrir (se chave disponível) ou manter trancada.
      */
-    public void tentarAbrir() {
-        if (StatusDoJogo.getChave()) {
+    public void tentarAbrir(Mensagem mensagem) {
+        if (PlayerStats.getInstancia().getChave()) {
             abrirPorta();
         } else {
-            portaTrancada();
+            portaTrancada(mensagem);
         }
     }
     
@@ -63,7 +63,7 @@ public class PortaFuga extends Actor {
      * com vitória, garantindo que a decisão seja intencional.
      */
     private void abrirPorta() {
-        String resposta = Greenfoot.ask("Você destrancou a porta! Deseja sair da casa? (s/n)");
+        String resposta = Greenfoot.ask("Você destrancou a porta! Deseja fugir da casa? (s/n)");
         
         if (resposta != null && resposta.equalsIgnoreCase("s")) {
             escapar();
@@ -80,8 +80,8 @@ public class PortaFuga extends Actor {
     /**
      * Informa ao jogador que a porta está trancada e requer chave.
      */
-    private void portaTrancada() {
-        Greenfoot.ask("A porta está trancada. Você precisa da chave!\n\nPressione Enter para continuar");
+    private void portaTrancada(Mensagem mensagem) {
+        mensagem.mostrar("A porta está trancada. Você precisa da chave!");
     }
     
     /**

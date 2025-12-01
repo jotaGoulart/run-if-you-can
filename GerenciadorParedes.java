@@ -1,12 +1,10 @@
 import greenfoot.*; // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 
 /**
- * Gerenciador especializado para construção e posicionamento de paredes no cenário.
+ * Gerenciador especializado para construção e posicionamento de paredes em qualquer cenário.
  * 
- * Gerencia toda a lógica de criação do layout da casa, incluindo paredes externas,
- * divisórias internas e elementos decorativos. Utiliza coordenadas precisas para
- * copiar o cenario background 'Casa', com diferentes tipos de paredes para
- * estruturas principais e elementos decorativos.
+ * Gerencia toda a lógica de criação de layouts para diferentes fases, incluindo paredes externas,
+ * divisórias internas e elementos decorativos. 
  * 
  * @author FOX³
  * - Juliano Vieira Goulart
@@ -16,30 +14,53 @@ import greenfoot.*; // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  * @since 12.11.2025
  */
 public class GerenciadorParedes {
-    /** Referência ao mundo Casa onde as paredes serão adicionadas */
-    private Casa mundo;
+    /** Referência ao mundo onde as paredes serão adicionadas */
+    private World mundo;
+    /** Tipo de fase para carregar layout específico */
+    private String tipoFase;
 
     /**
-     * Construtor do gerenciador de paredes.
+     * Construtor do gerenciador de paredes genérico.
      * 
-     * @param mundo Mundo Casa no qual as paredes serão construídas
+     * @param mundo Mundo no qual as paredes serão construídas
+     * @param tipoFase Tipo da fase ("fase1", "fase2", etc)
      */
-    public GerenciadorParedes(Casa mundo) {
+    public GerenciadorParedes(World mundo, String tipoFase) {
         this.mundo = mundo;
+        this.tipoFase = tipoFase;
     }
 
     /**
-     * Carrega todo o cenário de paredes da casa.
-     * 
-     * Executa a sequência completa de construção: paredes externas
-     * que delimitam os limites da casa, paredes internas que criam
-     * divisórias e cômodos, e elementos decorativos que compõem a
-     * ambientação do cenário.
+     * Carrega todo o cenário de paredes baseado no tipo de fase.
      */
     public void carregarCenario() {
+        switch(tipoFase) {
+            case "fase1":
+                carregarFase1();
+                break;
+            case "fase2":
+                carregarFase2();
+                break;
+            default:
+                carregarFase1();
+        }
+    }
+
+    /**
+     * Carrega o layout da fase 1 (Casa original)
+     */
+    private void carregarFase1() {
         construirParedesExternas();
-        construirParedesInternas();
-        construirDecoracao();
+        construirParedesInternasFaseUm();
+        construirDecoracaoFaseUm();
+    }
+
+    /**
+     * Carrega o layout da fase 2
+     */
+    private void carregarFase2() {
+        construirParedesExternas();
+        construirParedesFaseDois();
     }
 
     /**
@@ -79,7 +100,7 @@ public class GerenciadorParedes {
      * personalizadas para criar salas, corredores e áreas específicas
      * do layout interno da casa.
      */
-    private void construirParedesInternas() {
+    private void construirParedesInternasFaseUm() {
         // PAREDES H ESPECIAIS (com comprimento)
         criarParedeHorizontal(91, 355, 150);
         criarParedeHorizontal(49, 811, 230);
@@ -118,7 +139,7 @@ public class GerenciadorParedes {
      * balcões e outros elementos que compõem a ambientação sem
      * necessariamente criar divisórias completas.
      */
-    private void construirDecoracao() {
+    private void construirDecoracaoFaseUm() {
         // ==== PAREDES HORIZONTAIS ====
         
         criarParedeHorizontal(376, 226, 68);
@@ -185,7 +206,50 @@ public class GerenciadorParedes {
         criarParedeVertical(1047, 107);
         criarParedeVertical(1022, 305);
     }
-
+    
+    private void construirParedesFaseDois() {
+        // === PAREDES VERTICAIS ===
+        criarParedeVertical(182, 570, 350);
+        criarParedeVertical(176, 96, 175);
+        criarParedeVertical(462, 105, 175);
+        criarParedeVertical(115, 235, 100);
+        criarParedeVertical(265, 495, 80);
+        criarParedeVertical(595, 495, 80);
+        criarParedeVertical(255, 690, 100);
+        criarParedeVertical(600, 140, 100);
+        criarParedeVertical(677, 313, 90);
+        criarParedeVertical(820, 317, 100);
+        criarParedeVertical(901, 162, 100);
+        criarParedeVertical(719, 511, 95);
+        criarParedeVertical(878, 512, 90);
+        criarParedeVertical(944, 266, 100);
+        criarParedeVertical(985, 55, 100);
+        criarParedeVertical(945, 480, 400);
+        criarParedeVertical(416, 325, 110);
+        criarParedeVertical(855, 20, 80);
+        criarParedeVertical(780, 55, 100);
+        criarParedeVertical(800, 700, 100);
+        criarParedeVertical(655, 700, 100);
+        
+        // === PAREDES HORIZONTAIS ===
+        criarParedeHorizontal(174, 378, 500);
+        criarParedeHorizontal(168, 268, 500);
+        criarParedeHorizontal(459, 640, 400);
+        criarParedeHorizontal(432, 531, 330);
+        criarParedeHorizontal(434, 450, 330);
+        criarParedeHorizontal(799, 560, 165);
+        criarParedeHorizontal(799, 467, 165);
+        criarParedeHorizontal(749, 361, 150);
+        criarParedeHorizontal(749, 271, 150);
+        criarParedeHorizontal(530, 190, 140);
+        criarParedeHorizontal(690, 100, 170);
+        criarParedeHorizontal(872, 649, 140);
+        criarParedeHorizontal(820, 60, 80);
+        criarParedeHorizontal(970, 105, 140);
+        criarParedeHorizontal(970, 217, 140);
+        criarParedeHorizontal(104, 183, 140);
+    }
+    
     /**
      * Cria uma parede horizontal padrão na posição especificada.
      * 

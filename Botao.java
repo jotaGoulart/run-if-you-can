@@ -16,35 +16,37 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class Botao extends Actor {
     /** Escala de redimensionamento do botão (20% do tamanho original) */
-    private static final double ESCALA_BOTAO = 0.2;
-    
+    protected double escalaBotao = 0.2;
+
     /** Fator de ampliação do botão ao passar o mouse (110% do tamanho normal) */
     private static final double ESCALA_HOVER = 1.1;
-    
+
     /** Imagem do botão em estado normal (sem hover) */
-    private GreenfootImage imagemNormal;
-    
+    protected GreenfootImage imagemNormal;
+
     /** Imagem do botão quando o mouse está sobre ele (10% maior) */
-    private GreenfootImage imagemMouseSobre;
-    
+    protected GreenfootImage imagemMouseSobre;
+
     /** Indica se o mouse está atualmente sobre o botão */
     private boolean mouseSobre = false;
-    
+
     private String nomeArquivoImagem;
-    
+
     /**
      * Construtor da classe Botao.
      * 
      * Inicializa o botão recebendo o arquivo da imagem
      * por parâmetro e preparando as versões
      * normal e hover (com mouse sobre) do botão.
+     * 
+     * @param nome do arquivo que contem a imagem.
      */
     public Botao(String nomeArquivoImagem) {
-        this.nomeArquivoImagem= nomeArquivoImagem;
+        this.nomeArquivoImagem = nomeArquivoImagem;
         imagemNormal = new GreenfootImage(nomeArquivoImagem);
         prepararImagens();
     }
-    
+
     /**
      * Prepara as imagens do botão em seus diferentes estados visuais.
      * 
@@ -53,14 +55,14 @@ public class Botao extends Actor {
      * hover quando o mouse passar sobre o botão.
      */
     private void prepararImagens() {
-        int novaLargura = (int)(imagemNormal.getWidth() * ESCALA_BOTAO);
-        int novaAltura = (int)(imagemNormal.getHeight() * ESCALA_BOTAO);
+        int novaLargura = (int)(imagemNormal.getWidth() * escalaBotao);
+        int novaAltura = (int)(imagemNormal.getHeight() * escalaBotao);
         imagemNormal.scale(novaLargura, novaAltura);
         imagemMouseSobre = new GreenfootImage(imagemNormal);
         imagemMouseSobre.scale((int)(novaLargura * ESCALA_HOVER), (int)(novaAltura * ESCALA_HOVER));
         setImage(imagemNormal);
     }
-    
+
     /**
      * Método act() executado continuamente.
      * 
@@ -78,7 +80,7 @@ public class Botao extends Actor {
             }
         }
     }
-    
+
     public void detectarHover() {
         if (Greenfoot.mouseMoved(this)) {
             if (!mouseSobre) {
@@ -87,7 +89,7 @@ public class Botao extends Actor {
             }
         }
     }
-    
+
     public void checarClick(World mundo) {
         if(Greenfoot.mouseClicked(this)) {
             Greenfoot.setWorld(mundo);

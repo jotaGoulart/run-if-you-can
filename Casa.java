@@ -1,4 +1,4 @@
-import greenfoot.*;
+import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 
 /**
  * Classe principal do mundo do jogo, representando a casa assombrada onde ocorre a ação.
@@ -45,7 +45,7 @@ public class Casa extends World {
         musicaAtual = "fase1_casa.wav";
         ControladorAudio.setVolume(20);
 
-        GerenciadorParedes gerenciador = new GerenciadorParedes(this);
+        GerenciadorParedes gerenciador = new GerenciadorParedes(this, "fase1");
         gerenciador.carregarCenario();
     }
 
@@ -82,7 +82,7 @@ public class Casa extends World {
      * HUD na posição superior esquerda da tela para exibir vidas e moedas.
      */
     private void carregarHUD() {
-        StatusDoJogo.resetar();
+        PlayerStats.getInstancia().resetar();
 
         addObject(new HUD(), 317, 37);
     }

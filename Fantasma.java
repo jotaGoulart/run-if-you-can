@@ -6,191 +6,147 @@ import greenfoot.*; // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  * Os fantasmas são inimigos que se movem aleatoriamente pela casa assombrada,
  * causando dano ao jogador quando colidem. Possuem sprites direcionais que
  * se atualizam conforme sua direção de movimento e mudam de direção ao
- * colidir com as paredes laterais do cenário (ele atravessa as paredes interiores).
+ * colidir com as paredes laterais do cenário. Diferente de outros inimigos,
+ * fantasmas atravessam paredes internas mas respeitam os limites do mundo.
+ * 
+ * Características:
+ * - Movimento aleatório em 8 direções principais (0°, 45°, 90°, 135°, etc)
+ * - 6 sprites direcionais (incluindo diagonais para movimento mais fluido)
+ * - Atravessa paredes internas (não verifica colisão com classe Parede)
+ * - Muda direção ao atingir limites do mundo
+ * - Evita repetir a mesma direção consecutivamente para movimento orgânico
  * 
  * @author FOX³ 
  * - Juliano Vieira Goulart
  * - Luiz Paulo Selvati Fonseca Felizali
  * - Karol Guimarães Souza de Miranda
- * @version 1.0.0 
- * @since 12.11.2025
+ * @version 2.0.0 
+ * @since 30.11.2025
  */
-public class Fantasma extends Actor {
+public class Fantasma extends Inimigo {
     /** Velocidade de movimento do fantasma em pixels por act */
-    private static final double VELOCIDADE = 1.5;
-    
-    /** Limite direito do mundo onde o fantasma pode se mover */
-    private static final int LIMITE_DIREITO = 1079;
-    
-    /** Limite inferior do mundo onde o fantasma pode se mover */
-    private static final int LIMITE_INFERIOR = 699;
-    
-    /** Limite esquerdo do mundo onde o fantasma pode se mover */
-    private static final int LIMITE_ESQUERDO = 0;
-    
-    /** Limite superior do mundo onde o fantasma pode se mover */
-    private static final int LIMITE_SUPERIOR = 0;
-
-    /** Componente horizontal do movimento (dx) */
-    private int dx;
-    
-    /** Componente vertical do movimento (dy) */
-    private int dy;
-    
-    /** Array contendo todas as sprites direcionais do fantasma */
-    private GreenfootImage[] spritesFantasma;
-    
-    /** Índice da direção atual do fantasma no array de sprites */
-    private int direcaoAtual;
+    private static final double VELOCIDADE_FANTASMA = 1.5;
 
     /**
      * Construtor da classe Fantasma.
      * 
-     * Inicializa o fantasma com direção aleatória, carrega todas as sprites
-     * direcionais e define a sprite inicial baseada na direção gerada.
+     * Inicializa o fantasma com velocidade padrão, carrega todas as sprites
+     * direcionais, gera uma direção inicial aleatória e define a sprite
+     * correspondente. O fantasma já começa em movimento.
      */
     public Fantasma() {
+        super(VELOCIDADE_FANTASMA);
+        carregarSprites();
         gerarDirecaoAleatoria();
-        carregarSpritesFantasma();
         atualizarSprite();
     }
 
     /**
-     * Método act() executado continuamente pelo Greenfoot.
+     * Define o comportamento do fantasma: movimento aleatório com mudança
+     * de direção ao colidir com os limites do mundo.
      * 
-     * Controla o comportamento do fantasma a cada frame: movimentação,
-     * verificação de colisões com paredes e atualização da sprite visual.
+     * Verifica continuamente se o fantasma atingiu alguma borda do mundo,
+     * gerando nova direção aleatória quando isso ocorre. Não verifica
+     * colisão com paredes internas, permitindo movimento livre pela casa.
      */
-    public void act() {
-        mover();
-        verificarColisaoComParedes();
-        atualizarSprite();
-    }
-
-    /**
-     * Move o fantasma baseado em suas componentes de velocidade dx e dy.
-     * 
-     * Atualiza a posição do fantasma somando dx e dy às coordenadas atuais,
-     * resultando em movimento suave na direção calculada.
-     */
-    private void mover() {
-        setLocation(getX() + dx, getY() + dy);
-    }
-
-    /**
-     * Carrega todas as sprites direcionais do fantasma.
-     * 
-     * Inicializa o array com 6 sprites representando diferentes direções
-     * e redimensiona cada uma para 80x80 pixels para padronização visual.
-     */
-    private void carregarSpritesFantasma() {
-        spritesFantasma = new GreenfootImage[6]; 
-        
-        spritesFantasma[0] = new GreenfootImage("fantasma_direita.png");   
-        spritesFantasma[1] = new GreenfootImage("fantasma_cima_direita.png");
-        spritesFantasma[2] = new GreenfootImage("fantasma_cima_esquerda.png");
-        spritesFantasma[3] = new GreenfootImage("fantasma_esquerda.png");
-        spritesFantasma[4] = new GreenfootImage("fantasma_baixo_esquerda.png");
-        spritesFantasma[5] = new GreenfootImage("fantasma_baixo_direita.png");
-        
-        for (int i = 0; i < 6; i++) {
-            if (spritesFantasma[i] != null) {
-                spritesFantasma[i].scale(80, 80);
-            }
+    @Override
+    protected void comportamento() {
+        if (estaNoLimiteDoMundo()) {
+            gerarDirecaoAleatoria();
         }
     }
 
     /**
-     * Atualiza a sprite do fantasma baseado na direção atual do movimento.
+     * Carrega e prepara as 6 sprites direcionais do fantasma.
      * 
-     * Determina qual sprite usar baseado nas componentes dx e dy e atualiza
-     * a imagem visual do fantasma para refletir sua direção atual.
+     * Carrega sprites para:
+     * - 4 direções cardinais (direita, cima, esquerda, baixo)
+     * - 4 direções diagonais (cima-direita, cima-esquerda, baixo-esquerda, baixo-direita)
+     * 
+     * Todas as sprites são redimensionadas para 80x80 pixels para
+     * consistência visual com outros elementos do jogo.
      */
-    private void atualizarSprite() {
-        int indice = determinarIndiceSprite();
-        
-        if (spritesFantasma[indice] != null) {
-            setImage(spritesFantasma[indice]);
-            direcaoAtual = indice;
-        }
+    @Override
+    protected void carregarSprites() {
+        sprites = new GreenfootImage[6];
+
+        sprites[0] = new GreenfootImage("fantasma_direita.png");
+        sprites[1] = new GreenfootImage("fantasma_cima_direita.png");
+        sprites[2] = new GreenfootImage("fantasma_cima_esquerda.png");
+        sprites[3] = new GreenfootImage("fantasma_esquerda.png");
+        sprites[4] = new GreenfootImage("fantasma_baixo_esquerda.png");
+        sprites[5] = new GreenfootImage("fantasma_baixo_direita.png");
+
+        redimensionarSprites(80, 80);
     }
 
     /**
-     * Determina qual sprite usar baseado na direção do movimento.
+     * Determina qual sprite usar baseado nas componentes de movimento dx e dy.
      * 
-     * Analisa as componentes dx e dy para selecionar a sprite apropriada
-     * entre as 6 direções disponíveis. Mantém a direção atual se parado.
+     * Analisa a direção do movimento para selecionar a sprite apropriada:
+     * - Índice 0: Movimento para direita (dx > 0, dy == 0)
+     * - Índice 1: Movimento diagonal cima-direita (dx > 0, dy < 0)
+     * - Índice 2: Movimento diagonal cima-esquerda (dx < 0, dy < 0)
+     * - Índice 3: Movimento para esquerda (dx < 0, dy == 0)
+     * - Índice 4: Movimento diagonal baixo-esquerda (dx < 0, dy > 0)
+     * - Índice 5: Movimento diagonal baixo-direita (dx > 0, dy > 0)
      * 
-     * @return Índice da sprite correspondente à direção do movimento
+     * Mantém a direção atual se o fantasma não estiver se movendo,
+     * evitando flickering visual quando parado.
+     * 
+     * @return Índice da sprite (0-5) correspondente à direção do movimento
      */
-    private int determinarIndiceSprite() {
-        // direita e esquerda
-        if (dx > 0 && dy == 0) return 0;
-        if (dx < 0 && dy == 0) return 3;
-        
-        // diagonais
-        if (dx > 0 && dy < 0) return 1;
-        if (dx < 0 && dy < 0) return 2;
-        if (dx < 0 && dy > 0) return 4;
-        if (dx > 0 && dy > 0) return 5;
-        
+    @Override
+    protected int determinarIndiceSprite() {
+        // Movimento horizontal puro
+        if (dx > 0 && dy == 0) {
+            return 0;  // Direita
+        }
+        if (dx < 0 && dy == 0) {
+            return 3;  // Esquerda
+        }
+
+        // Movimentos diagonais
+        if (dx > 0 && dy < 0) {
+            return 1;   // Cima-direita
+        }
+        if (dx < 0 && dy < 0) {
+            return 2;   // Cima-esquerda
+        }
+        if (dx < 0 && dy > 0) {
+            return 4;   // Baixo-esquerda
+        }
+        if (dx > 0 && dy > 0) {
+            return 5;   // Baixo-direita
+        }
+
+        // Mantém sprite atual se não está se movendo
         return direcaoAtual;
-    }
-
-    /**
-     * Verifica colisões do fantasma com todas as paredes do mundo.
-     * 
-     * Executa verificações separadas para colisões horizontais e verticais,
-     * gerando nova direção aleatória quando qualquer colisão é detectada.
-     */
-    private void verificarColisaoComParedes() {
-        verificarColisaoHorizontal();
-        verificarColisaoVertical();
-    }
-
-    /**
-     * Verifica colisões do fantasma com as paredes horizontais.
-     * 
-     * Detecta quando o fantasma atinge o limite esquerdo ou direito do mundo
-     * e gera uma nova direção aleatória para evitar que saia dos limites.
-     */
-    private void verificarColisaoHorizontal() {
-        if (getX() <= LIMITE_ESQUERDO || getX() >= LIMITE_DIREITO) {
-            gerarDirecaoAleatoria();
-        }
-    }
-
-    /**
-     * Verifica colisões do fantasma com as paredes verticais.
-     * 
-     * Detecta quando o fantasma atinge o limite superior ou inferior do mundo
-     * e gera uma nova direção aleatória para evitar que saia dos limites.
-     */
-    private void verificarColisaoVertical() {
-        if (getY() <= LIMITE_SUPERIOR || getY() >= LIMITE_INFERIOR) {
-            gerarDirecaoAleatoria();
-        }
     }
 
     /**
      * Gera uma nova direção de movimento aleatória para o fantasma.
      * 
-     * Seleciona aleatoriamente entre 8 direções principais (0° a 315°)
-     * e calcula as componentes dx e dy correspondentes. Evita repetir
-     * a mesma direção anterior para movimento mais orgânico.
+     * Seleciona aleatoriamente entre 8 direções principais espaçadas
+     * em 45 graus (0°, 45°, 90°, 135°, 180°, 225°, 270°, 315°) e
+     * calcula as componentes dx e dy correspondentes usando trigonometria.
+     * 
+     * Implementa lógica anti-repetição: continua gerando nova direção
+     * até obter uma diferente da anterior, garantindo movimento mais
+     * orgânico e imprevisível. Isso evita que o fantasma fique "preso"
+     * oscilando na mesma direção.
      */
     private void gerarDirecaoAleatoria() {
-        int antigoDx = dx;
-        int antigoDy = dy;
-        
-        // 8 direções principais
+        int antigoDx = (int)dx;
+        int antigoDy = (int)dy;
+
+        // 8 direções principais espaçadas em 45 graus
         int[] angulosPossiveis = {0, 45, 90, 135, 180, 225, 270, 315};
-        
+
+        // Gera nova direção até ser diferente da anterior
         do {
             int anguloGraus = angulosPossiveis[Greenfoot.getRandomNumber(8)];
-            double anguloRadianos = Math.toRadians(anguloGraus);
-            dx = (int) Math.round(VELOCIDADE * Math.cos(anguloRadianos));
-            dy = (int) Math.round(VELOCIDADE * Math.sin(anguloRadianos));
-        } while (dx == antigoDx && dy == antigoDy); // Evita repetir a mesma direção
+            calcularMovimentoPorAngulo(anguloGraus, velocidade);
+        } while ((int)dx == antigoDx && (int)dy == antigoDy);
     }
 }

@@ -33,7 +33,7 @@ public class Player extends Actor {
     private static final int PORCENTAGEM_HITBOX = 70;
 
     /** Sistema de mensagens para feedback ao jogador */
-    private MensagemJogo mensagem;
+    private Mensagem mensagem;
     
     /** Array contendo as sprites do jogador para cada direção */
     private GreenfootImage[] sprites;
@@ -55,7 +55,7 @@ public class Player extends Actor {
      * colisões mais naturais.
      */
     public Player() {
-        StatusDoJogo.setVidas(VIDAS_INICIAIS);
+        PlayerStats.getInstancia().setVidas(VIDAS_INICIAIS);
         this.tempoInvencivel = 0;
         this.direcaoAtual = 2;
         this.raioHitbox = (TAMANHO_SPRITE * PORCENTAGEM_HITBOX) / 100;
@@ -68,7 +68,7 @@ public class Player extends Actor {
      * @param world Mundo ao qual o jogador foi adicionado
      */
     protected void addedToWorld(World world) {
-        this.mensagem = new MensagemJogo(world);
+        this.mensagem = new Mensagem(world);
     }
 
     /**
@@ -117,7 +117,7 @@ public class Player extends Actor {
      * @return true se o jogador não possui mais vidas, false caso contrário
      */
     private boolean estaMorto() {
-        return StatusDoJogo.getVidas() <= 0;
+        return PlayerStats.getInstancia().getVidas() <= 0;
     }
 
     /**
@@ -303,6 +303,7 @@ public class Player extends Actor {
     private boolean estaTocandoMovel() {
         return isTouching(Bau.class) || 
                isTouching(Moedas.class) ||
+               isTouching(Antidoto.class) ||
                isTouching(Carta.class);
     }
 
@@ -320,18 +321,22 @@ public class Player extends Actor {
      */
     private void interagirComMovel() {
         Actor movel = getOneIntersectingObject(Actor.class);
-
+        HUDFaseDois hud = new HUDFaseDois(0);
+        
         if (movel instanceof Bau) {
-            ((Bau) movel).investigarBau();
+            ((Bau) movel).investigarBau(mensagem);
         } 
         else if (movel instanceof Moedas) {
-            ((Moedas) movel).investigarMoedas();
+            ((Moedas) movel).investigarMoedas(mensagem);
         }
         else if (movel instanceof PortaFuga) { 
-            ((PortaFuga) movel).tentarAbrir();
+            ((PortaFuga) movel).tentarAbrir(mensagem);
         }
         else if (movel instanceof Carta) {
             ((Carta) movel).investigarCarta();
+        } 
+        else if (movel instanceof Antidoto) {
+            ((Antidoto) movel).investigarAntidoto(mensagem, hud);
         }
     }
 
@@ -416,7 +421,7 @@ public class Player extends Actor {
      * @param dano Quantidade de dano a ser aplicada
      */
     private void receberDano(int dano) {
-        StatusDoJogo.perderVida();
+        PlayerStats.getInstancia().perderVida();
         ControladorAudio.efeitosSonoros("sofrer_dano.wav");
     }
 
@@ -424,7 +429,7 @@ public class Player extends Actor {
      * Mata o jogador instantaneamente.
      */
     private void morrerInstantaneamente() {
-        StatusDoJogo.setVidas(0);
+        PlayerStats.getInstancia().setVidas(0);
         processarMorte();
     }
 
@@ -442,7 +447,7 @@ public class Player extends Actor {
         Greenfoot.setWorld(new TelaGameover());
     }
 
-    // ========== GETTER ==========
+    // ========== GETTERS ==========
 
     /**
      * Retorna o raio da hitbox circular do jogador.
@@ -452,4 +457,14 @@ public class Player extends Actor {
     public int getRaioHitbox() {
         return raioHitbox;
     }
+    
+    /**
+     * Retorna a instância de Mensagem do jogador.
+     * 
+     * @return Instância de Mensagem para exibir textos na tela
+     */
+    public Mensagem getMensagem() {
+        return mensagem;
+    }
+
 }

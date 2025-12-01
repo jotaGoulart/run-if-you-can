@@ -46,10 +46,21 @@ public class Moedas extends Actor
      * as moedas ao contador global do jogo e remove este objeto
      * do mundo. A interação é pausada até a confirmação do jogador. 
      */
-    public void investigarMoedas () {
-        Greenfoot.ask("Você achou " + moedas + " moedas!\n\nPressione 'enter' para continuar!");
+    public void investigarMoedas(Mensagem mensagem) {
         ControladorAudio.efeitosSonoros("coletar_moedas.wav"); 
-        StatusDoJogo.addMoeda(moedas); 
+        PlayerStats.getInstancia().addMoeda(moedas);
+        mensagemColetarMoedas(mensagem);
         getWorld().removeObject(this);
+    }
+    
+    /**
+     * Exibe mensagem informativa sobre a coleta das moedas.
+     */
+    private void mensagemColetarMoedas(Mensagem mensagem) {
+        if (PlayerStats.getInstancia().getMoedas() == 10) {
+            mensagem.mostrar("Você encontrou todas as moedas da casa! Procure fugir imediatamente!");
+        } else {
+            mensagem.mostrar("Você encontrou " + moedas + " moedas!");
+        }
     }
 }

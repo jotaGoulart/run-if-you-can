@@ -16,6 +16,7 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class TelaEscapou extends World {
     private BotaoGetBack getback;
+    private BotaoFaseDois faseDois;
     /**
      * Construtor da classe TelaEscapou.
      * 
@@ -45,9 +46,13 @@ public class TelaEscapou extends World {
         
         getback = new BotaoGetBack();
         addObject(getback, 205, 615);
+        
+        faseDois = new BotaoFaseDois();
+        addObject(faseDois, 895, 615);
     }
     
     public void act() {
         getback.checarClick(new TelaStart());
+        faseDois.checarClick(new TelaInstrucoesFaseDois());
     }
 }
