@@ -11,10 +11,11 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  * - Juliano Vieira Goulart
  * - Luiz Paulo Selvati Fonseca Felizali
  * - Karol Guimarães Souza de Miranda
- * @version 1.0.0 
+ * @version 2.0.0 
  * @since 12.11.2025
  */
-public class MundoCarta extends World {
+public class MundoCarta extends Cutscene {
+    
     /** Número identificador da carta a ser exibida (1, 2 ou 3) */
     private int numeroCarta;
     
@@ -24,15 +25,15 @@ public class MundoCarta extends World {
     /**
      * Construtor da classe MundoCarta.
      * 
-     * Cria um mundo de tamanho fixo 800x600 pixels para exibir a carta
-     * especificada. Armazena a referência do mundo anterior para permitir
-     * que o jogador retorne após ler a pista.
+     * Cria um mundo de tamanho customizado 800x600 pixels para exibir a carta
+     * especificada, utilizando dimensões diferentes das padrão. Armazena a 
+     * referência do mundo anterior para permitir que o jogador retorne após ler a pista.
      * 
      * @param numeroCarta Número da carta a ser exibida (corresponde ao arquivo carta'N'_lobisomem.png)
      * @param mundoAnterior Referência ao mundo de onde o jogador veio (Casa)
      */
     public MundoCarta(int numeroCarta, World mundoAnterior) {
-        super(800, 600, 1);
+        super(800, 600);
         this.numeroCarta = numeroCarta;
         this.mundoAnterior = mundoAnterior;
         prepararCarta();
@@ -46,19 +47,15 @@ public class MundoCarta extends World {
      * permitindo que o jogador leia a pista completa.
      */
     private void prepararCarta() {
-        GreenfootImage imagemCarta = new GreenfootImage("carta" + numeroCarta + "_lobisomem.png");
-        
-        imagemCarta.scale(getWidth(), getHeight());
-        setBackground(imagemCarta);
+        configurarFundo("carta" + numeroCarta + "_lobisomem.png");
     }
     
     /**
-     * Método act() executado continuamente enquanto a carta está sendo exibida.
-     * 
-     * Monitora o pressionamento da tecla Enter para permitir que o jogador
-     * retorne ao mundo anterior após ler a carta.
+     * Processa teclas pressionadas para navegação entre telas.
+     * Sobrescreve o método da classe-mãe 'Cutscene'.
      */
-    public void act() {
+    @Override
+    protected void processarTeclas() {
         if (Greenfoot.isKeyDown("enter")) {
             if (mundoAnterior != null) {
                 Greenfoot.setWorld(mundoAnterior);

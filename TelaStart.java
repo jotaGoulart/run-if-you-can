@@ -14,7 +14,7 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  * @version 1.0.0 
  * @since 12.11.2025
  */
-public class TelaStart extends World {
+public class TelaStart extends Cutscene {
     private BotaoStart start;
     /**
      * Construtor da classe TelaStart.
@@ -24,30 +24,34 @@ public class TelaStart extends World {
      * e botão de início.
      */
     public TelaStart() {    
-        super(1080, 700, 1); 
-        
-        //ControladorAudio.tocarMusica("audio_tela_inicial.wav");
-        ControladorAudio.setVolume(20);
-        
+        super(); 
+
+        configurarFundo("tela_start.png");
+        tocarMusica("audio_tela_inicial.wav", 20);
+
         preparar();
     }
-    
+
     /**
      * Prepara a interface visual da tela inicial.
      * 
-     * Carrega e exibe a imagem de fundo do menu principal e adiciona
-     * o botão que permite ao jogador iniciar o jogo.
+     * Adicionao botão que permite ao jogador 
+     * iniciar o jogo.
      */
     private void preparar() {
-        GreenfootImage backStart = new GreenfootImage("tela_start.png");
-        backStart.scale(getWidth(), getHeight());
-        setBackground(backStart);
-        
         start = new BotaoStart();
         addObject(start, 225, 530);
     }
-    
-    public void act() {
-        start.checarClick(new TelaInstrucoes());
+
+    /**
+     * Sobreescreve o processamento de botões que
+     * fazem a transição de cenário
+     */
+    @Override
+    protected void processarBotoes() {
+        if (Greenfoot.mouseClicked(start)) {
+            ControladorAudio.pararMusica();
+            Greenfoot.setWorld(new TelaInstrucoes());
+        }
     }
 }

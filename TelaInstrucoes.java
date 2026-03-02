@@ -11,10 +11,10 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  * - Juliano Vieira Goulart
  * - Luiz Paulo Selvati Fonseca Felizali
  * - Karol Guimarães Souza de Miranda
- * @version 1.0.0 
+ * @version 2.0.0 
  * @since 12.11.2025
  */
-public class TelaInstrucoes extends World {
+public class TelaInstrucoes extends Cutscene {
     
     /**
      * Construtor da classe TelaInstrucoes.
@@ -24,37 +24,9 @@ public class TelaInstrucoes extends World {
      * da música ambiente da tela de instruções.
      */
     public TelaInstrucoes() {    
-        super(1080, 700, 1); 
-        GreenfootImage backInstrucoes = new GreenfootImage("instrucoes_fase1.png");
-        backInstrucoes.scale(getWidth(), getHeight());
-        setBackground(backInstrucoes);
-        ControladorAudio.tocarMusica("audio_instrucoes.wav");
-        ControladorAudio.setVolume(70);
-    }
-    
-    /**
-     * Construtor da classe TelaInstrucoes.
-     * 
-     * Cria o mundo de instruções com dimensões recebidas por parâmetro, carrega
-     * a imagem de fundo com as instruções do jogo e inicia a reprodução
-     * da música ambiente da tela de instruções.
-     */
-    public TelaInstrucoes(int altura, int largura, int pixel) {    
-        super(1080, 700, 1); 
-        GreenfootImage backInstrucoes = new GreenfootImage("instrucoes_fase1.png");
-        backInstrucoes.scale(getWidth(), getHeight());
-        setBackground(backInstrucoes);
-        ControladorAudio.tocarMusica("audio_instrucoes.wav");
-        ControladorAudio.setVolume(70);
-    }
-    
-    /**
-     * Método act() executado continuamente enquanto as instruções são exibidas.
-     * 
-     * Monitora a entrada do jogador para iniciar o jogo quando estiver pronto.
-     */
-    public void act() {
-        inicializarJogo();
+        super();
+        configurarFundo("instrucoes_fase1.png");
+        tocarMusica("audio_instrucoes.wav",70);
     }
     
     /**
@@ -63,9 +35,10 @@ public class TelaInstrucoes extends World {
      * Quando a tecla Enter é pressionada, transiciona da tela de instruções
      * para o mundo principal do jogo (Casa), onde a partida começa.
      */
-    protected void inicializarJogo() {
+    @Override
+    protected void processarTeclas() {
         if(Greenfoot.isKeyDown("enter")){
-            Greenfoot.setWorld(new Casa());
+            Greenfoot.setWorld(new MapaCasa());
         }
     }
 }

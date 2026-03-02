@@ -38,7 +38,7 @@ public class Sequestrador extends Inimigo {
     private static final double VELOCIDADE_PATRULHA = 1.5;
 
     /** Velocidade de movimento durante o estado de perseguição (pixels por act) */
-    private static final double VELOCIDADE_PERSEGUICAO = 2.5;
+    private static final double VELOCIDADE_PERSEGUICAO = 1.7;
 
     /** Raio máximo de detecção visual do jogador (pixels) */
     private static final int RAIO_VISAO = 200;
@@ -229,7 +229,7 @@ public class Sequestrador extends Inimigo {
      */
     private void finalizarPerseguicao() {
         perseguindo = false;
-        ControladorAudio.tocarMusica("fase1_casa.wav");
+        ControladorAudio.tocarMusica("musica_fundo.wav");
         retornarParaRotaMaisProxima();
     }
 

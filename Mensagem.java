@@ -80,7 +80,7 @@ public class Mensagem {
     public void mostrar(String texto) {
         mostrar(texto, TEMPO_MENSAGEM_PADRAO);
     }
-    
+
     /**
      * Exibe uma mensagem temporária com duração customizada.
      * 

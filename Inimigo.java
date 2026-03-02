@@ -25,12 +25,12 @@ import java.util.List;
  */
 public abstract class Inimigo extends Actor {
     
-    // ==================== CONSTANTES COMPARTILHADAS ====================
+    // === CONSTANTES ===
     
     /** Tamanho padrão das sprites de inimigos (largura e altura em pixels) */
     protected static final int TAMANHO_SPRITE = 80;
     
-    // ==================== COMPONENTES DE MOVIMENTO ====================
+    // === MOVIMENTO ====
     
     /** 
      * Componente horizontal da velocidade atual (permite movimento suave com precisão decimal).
@@ -47,7 +47,7 @@ public abstract class Inimigo extends Actor {
     /** Velocidade base de movimento do inimigo em pixels por act */
     protected double velocidade;
     
-    // ==================== SISTEMA DE SPRITES ====================
+    // === SPRITES ===
     
     /** 
      * Array contendo todas as sprites direcionais do inimigo.
@@ -60,8 +60,6 @@ public abstract class Inimigo extends Actor {
      * Usado para manter a última sprite quando o inimigo para de se mover.
      */
     protected int direcaoAtual = 0;
-    
-    // ==================== REFERÊNCIAS ====================
     
     /** 
      * Referência ao jogador no mundo.
@@ -102,8 +100,7 @@ public abstract class Inimigo extends Actor {
         atualizarSprite();
     }
     
-    // ==================== MÉTODOS ABSTRATOS ====================
-    
+    // === MÉTODOS ABSTRATOS ===    
     /**
      * Define o comportamento específico de movimento e ação de cada inimigo.
      * 
@@ -141,7 +138,7 @@ public abstract class Inimigo extends Actor {
      */
     protected abstract int determinarIndiceSprite();
     
-    // ==================== MOVIMENTO ====================
+    // === MOVIMENTO ===
     
     /**
      * Move o inimigo baseado nas componentes de velocidade dx e dy.
@@ -203,7 +200,7 @@ public abstract class Inimigo extends Actor {
         dy = Math.sin(anguloRadianos) * velocidadeMovimento;
     }
     
-    // ==================== SPRITES ====================
+    // === SPRITES ===
     
     /**
      * Atualiza a sprite visual do inimigo baseado na direção do movimento.
@@ -244,7 +241,7 @@ public abstract class Inimigo extends Actor {
         }
     }
     
-    // ==================== DETECÇÃO ====================
+    // === DETECÇÃO ===
     
     /**
      * Localiza e armazena referência ao jogador no mundo.
@@ -343,7 +340,7 @@ public abstract class Inimigo extends Actor {
         return false;
     }
     
-    // ==================== COLISÕES ====================
+    // === COLISÕES ===
     
     /**
      * Verifica se o inimigo está em algum dos limites externos do mundo.
@@ -379,7 +376,7 @@ public abstract class Inimigo extends Actor {
         return distancia <= raioColisao;
     }
     
-    // ==================== GETTERS E SETTERS ====================
+    // === GETTERS E SETTERS ===
     
     /**
      * Retorna a velocidade base atual do inimigo.

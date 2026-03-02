@@ -44,8 +44,8 @@ public class Antidoto extends Actor {
      * @param hud HUD da Fase 2 para manipular o cronômetro
      */
     public void investigarAntidoto(Mensagem mensagem, HUDFaseDois hud) {
-        //ControladorAudio.efeitosSonoros("coletar_antidoto.wav");
-        PlayerStats.getInstancia().antidotoColetado(true);
+        ControladorAudio.efeitosSonoros("coletar_moedas.wav");
+        ControladorPlayer.getInstancia().antidotoColetado(true);
         mensagemColetarAntidoto(mensagem);
         zerarCronometro(hud);
         getWorld().removeObject(this);
@@ -60,7 +60,7 @@ public class Antidoto extends Actor {
      * @param mensagem Sistema de mensagens do jogo
      */
     private void mensagemColetarAntidoto(Mensagem mensagem) {
-        mensagem.mostrar("Você encontrou o antídoto! Procure a saída rapidamente!");
+        mensagem.mostrar("Você encontrou o antídoto! Procure a saída rapidamente!", 120);
     }
     
     /**

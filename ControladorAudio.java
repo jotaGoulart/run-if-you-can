@@ -47,6 +47,18 @@ public class ControladorAudio {
     }
     
     /**
+     * Reproduz um efeito sonoro uma vez com volume mutável.
+     * 
+     * @param arquivo Nome do arquivo de efeito sonoro a ser reproduzido
+     * @param volume novo
+     */
+    public static void efeitosSonoros(String arquivo, int volume) {
+        GreenfootSound efeito = new GreenfootSound(arquivo);
+        efeito.setVolume(volume);
+        efeito.play();
+    }
+    
+    /**
      * Para a reprodução da música atual e libera seus recursos.
      */
     public static void pararMusica() {

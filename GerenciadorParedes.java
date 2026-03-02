@@ -41,6 +41,12 @@ public class GerenciadorParedes {
             case "fase2":
                 carregarFase2();
                 break;
+            case "faseVila":
+                carregarVila();
+                break;
+            case "fase3":
+                carregarFase3();
+                break;
             default:
                 carregarFase1();
         }
@@ -61,6 +67,21 @@ public class GerenciadorParedes {
     private void carregarFase2() {
         construirParedesExternas();
         construirParedesFaseDois();
+    }
+
+    /**
+     * Carrega o layout da fase 2
+     */
+    private void carregarVila() {
+        construirParedesExternas();
+        construirParedesVila();
+    }
+
+    /**
+     * Carrega o layout da fase 3
+     */
+    private void carregarFase3() {
+        construirParedesFaseTres();
     }
 
     /**
@@ -141,7 +162,7 @@ public class GerenciadorParedes {
      */
     private void construirDecoracaoFaseUm() {
         // ==== PAREDES HORIZONTAIS ====
-        
+
         criarParedeHorizontal(376, 226, 68);
         criarParedeHorizontal(371, 101, 55);
         criarParedeHorizontal(41, 646, 20);
@@ -206,7 +227,7 @@ public class GerenciadorParedes {
         criarParedeVertical(1047, 107);
         criarParedeVertical(1022, 305);
     }
-    
+
     private void construirParedesFaseDois() {
         // === PAREDES VERTICAIS ===
         criarParedeVertical(182, 570, 350);
@@ -217,8 +238,6 @@ public class GerenciadorParedes {
         criarParedeVertical(595, 495, 80);
         criarParedeVertical(255, 690, 100);
         criarParedeVertical(600, 140, 100);
-        criarParedeVertical(677, 313, 90);
-        criarParedeVertical(820, 317, 100);
         criarParedeVertical(901, 162, 100);
         criarParedeVertical(719, 511, 95);
         criarParedeVertical(878, 512, 90);
@@ -230,7 +249,7 @@ public class GerenciadorParedes {
         criarParedeVertical(780, 55, 100);
         criarParedeVertical(800, 700, 100);
         criarParedeVertical(655, 700, 100);
-        
+
         // === PAREDES HORIZONTAIS ===
         criarParedeHorizontal(174, 378, 500);
         criarParedeHorizontal(168, 268, 500);
@@ -239,8 +258,6 @@ public class GerenciadorParedes {
         criarParedeHorizontal(434, 450, 330);
         criarParedeHorizontal(799, 560, 165);
         criarParedeHorizontal(799, 467, 165);
-        criarParedeHorizontal(749, 361, 150);
-        criarParedeHorizontal(749, 271, 150);
         criarParedeHorizontal(530, 190, 140);
         criarParedeHorizontal(690, 100, 170);
         criarParedeHorizontal(872, 649, 140);
@@ -249,7 +266,60 @@ public class GerenciadorParedes {
         criarParedeHorizontal(970, 217, 140);
         criarParedeHorizontal(104, 183, 140);
     }
-    
+
+    private void construirParedesVila() {
+        // === PAREDES VERTICAIS ===
+
+        criarParedeVertical(616, 560, 500);
+        criarParedeVertical(402, 549, 500);
+        criarParedeVertical(266, 1, 500);
+        criarParedeVertical(910, 55, 500);
+        criarParedeVertical(652, 125, 90);
+        criarParedeVertical(757, 125, 90);
+        criarParedeVertical(530, 68, 90);
+        criarParedeVertical(426, 20, 90);
+        criarParedeVertical(333, 37, 90);
+        criarParedeVertical(135, 254, 90);
+        criarParedeVertical(646, 39, 90);
+        criarParedeVertical(829, 212, 80);
+        criarParedeVertical(781, 8, 80);
+        criarParedeVertical(522, 172, 50);
+        criarParedeVertical(612, 172, 50);
+        criarParedeVertical(467, 169, 60);
+        criarParedeVertical(366, 142, 120);
+        criarParedeVertical(352, 271, 60);
+
+        // === PAREDES HORIZONTAIS ===
+
+        criarParedeHorizontal(209, 247, 140);
+        criarParedeHorizontal(863, 306, 500);
+        criarParedeHorizontal(147, 302, 500);
+        criarParedeHorizontal(709, 168, 110);
+        criarParedeHorizontal(591, 63, 115);
+        criarParedeHorizontal(422, 198, 100);
+        criarParedeHorizontal(422, 138, 100);
+        criarParedeHorizontal(706, 83, 100);
+        criarParedeHorizontal(310, 140, 100);
+        criarParedeHorizontal(310, 84, 100);
+        criarParedeHorizontal(850, 44, 140);
+        criarParedeHorizontal(567, 197, 100);
+        criarParedeHorizontal(567, 147, 100);
+        criarParedeHorizontal(854, 248, 100);
+        criarParedeHorizontal(876, 169, 100);
+        criarParedeHorizontal(473, 61, 100);
+        criarParedeHorizontal(385, 45, 100);
+    }
+
+    private void construirParedesFaseTres() {
+        // === PAREDES VERTICAIS ===
+        criarParedeVertical(216, 348, 700);
+        criarParedeVertical(886, 344, 700);
+
+        // === PAREDES HORIZONTAIS ===
+        criarParedeHorizontal(553, 17, 700);
+        criarParedeHorizontal(553, 652, 700);
+    }
+
     /**
      * Cria uma parede horizontal padrão na posição especificada.
      * 

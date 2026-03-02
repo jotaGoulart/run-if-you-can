@@ -26,7 +26,7 @@ public class Parede extends Actor {
         GreenfootImage img = new GreenfootImage(largura, altura);
         img.fill();
         setImage(img);
-        getImage().setTransparency(128);
+        getImage().setTransparency(0);
     }
     
     public static Parede vertical() {

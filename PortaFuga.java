@@ -15,81 +15,42 @@ import greenfoot.*; // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  * @version 1.0.0
  * @since 12.11.2025
  */
-public class PortaFuga extends Actor {
-    /** indica se o jogador está próximo para interação */
-    private boolean jogadorPerto = false;
-    
+public class PortaFuga extends Saida {
     /**
-     * Construtor da classe PortaFuga.
-     * 
-     * Cria um ator invisível com hitbox ampliada de 40x50 pixels para
-     * facilitar a detecção de colisão com o jogador, mantendo a
-     * invisibilidade visual mas com área de interação acessível.
+     * Construtor da classe, passa as dimensões 
+     * da hitbox por parâmetro para a classe-maãe
      */
     public PortaFuga() {
-        GreenfootImage imagemInvisivel = new GreenfootImage(1, 1);
-        imagemInvisivel.scale(40, 50);
-        setImage(imagemInvisivel);
+        super(40, 50); 
     }
-    
+
     /**
-     * Método act() executado continuamente pelo Greenfoot.
-     * 
-     * Atualiza o estado de proximidade do jogador para controle
-     * de exibição de mensagens de interação.
+     * Confirma se o jogador pode mesmo acessar a saída,
+     * através de um retorno que garante que o jogador
+     * possui a chave.
      */
-    public void act() {
-        jogadorPerto = isTouching(Player.class);
+    protected boolean requisitosAtendidos() {
+        return ControladorPlayer.getInstancia().getChave();
     }
-    
+
     /**
-     * Tenta abrir a porta verificando se o jogador possui a chave.
-     * 
-     * Executa a lógica principal de interação com a porta, decidindo
-     * entre abrir (se chave disponível) ou manter trancada.
+     * Interação player/porta, para acessar a próxima tela de 
+     * gameplay.
      */
-    public void tentarAbrir(Mensagem mensagem) {
-        if (PlayerStats.getInstancia().getChave()) {
-            abrirPorta();
-        } else {
-            portaTrancada(mensagem);
+    protected void usarPassagem(Mensagem mensagem) {
+        String resposta = Greenfoot.ask("Porta destrancada! Fugir? (s/n)");
+        if ("s".equalsIgnoreCase(resposta)) {
+            Greenfoot.setWorld(new TelaFuga());
         }
     }
-    
+
     /**
-     * Processa a abertura da porta e confirmação de escape.
+     * Alerta o jogador sobre a falta dos requisitos mínimos para 
+     * acessar a saída.
      * 
-     * Solicita confirmação do jogador antes de finalizar o jogo
-     * com vitória, garantindo que a decisão seja intencional.
+     * @param mensagem que deverá aparecer ao jogador.
      */
-    private void abrirPorta() {
-        String resposta = Greenfoot.ask("Você destrancou a porta! Deseja fugir da casa? (s/n)");
-        
-        if (resposta != null && resposta.equalsIgnoreCase("s")) {
-            escapar();
-        }
-    }
-    
-    /**
-     * Finaliza o jogo com vitória, transicionando para tela de escape.
-     */
-    private void escapar() {
-        Greenfoot.setWorld(new TelaEscapou());
-    }
-    
-    /**
-     * Informa ao jogador que a porta está trancada e requer chave.
-     */
-    private void portaTrancada(Mensagem mensagem) {
-        mensagem.mostrar("A porta está trancada. Você precisa da chave!");
-    }
-    
-    /**
-     * Verifica se o jogador está próximo da porta para interação.
-     * 
-     * @return true se o jogador está tocando na porta, false caso contrário
-     */
-    public boolean isJogadorPerto() {
-        return jogadorPerto;
+    protected void requisitosFaltando(Mensagem mensagem) {
+        mensagem.mostrar("Porta trancada! Encontre a chave.", 120);
     }
 }

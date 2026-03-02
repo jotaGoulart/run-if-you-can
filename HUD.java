@@ -64,7 +64,6 @@ public class HUD extends Actor {
         // Layout padrão: vidas, moedas e chave
         desenharVidas(10);
         desenharMoedas(90);
-        desenharChave(170);
         
         setImage(img);
     }
@@ -99,9 +98,9 @@ public class HUD extends Actor {
         
         // Número de vidas com sombra
         img.setColor(new Color(0, 0, 0, 120));
-        img.drawString(String.valueOf(PlayerStats.getInstancia().getVidas()), x + 32, 29);
+        img.drawString(String.valueOf(ControladorPlayer.getInstancia().getVidas()), x + 32, 29);
         img.setColor(Color.WHITE);
-        img.drawString(String.valueOf(PlayerStats.getInstancia().getVidas()), x + 31, 28);
+        img.drawString(String.valueOf(ControladorPlayer.getInstancia().getVidas()), x + 31, 28);
     }
 
     /**
@@ -134,9 +133,9 @@ public class HUD extends Actor {
         
         // Número de moedas com sombra
         img.setColor(new Color(0, 0, 0, 120));
-        img.drawString(String.valueOf(PlayerStats.getInstancia().getMoedas()), x + 32, 29);
+        img.drawString(String.valueOf(ControladorPlayer.getInstancia().getMoedas()), x + 32, 29);
         img.setColor(Color.WHITE);
-        img.drawString(String.valueOf(PlayerStats.getInstancia().getMoedas()), x + 31, 28);
+        img.drawString(String.valueOf(ControladorPlayer.getInstancia().getMoedas()), x + 31, 28);
     }
 
     /**
@@ -145,7 +144,7 @@ public class HUD extends Actor {
      * @param x Posição X do centro do círculo
      */
     protected void desenharChave(int x) {
-        if (PlayerStats.getInstancia().getChave()) {
+        if (ControladorPlayer.getInstancia().getChave()) {
             // CHAVE COLETADA - Verde brilhante
             
             // Sombra
